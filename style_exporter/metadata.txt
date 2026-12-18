@@ -1,57 +1,65 @@
-# This file contains metadata for your plugin.
-
-# This file should be included when you package your plugin.# Mandatory items:
+# Metadane wtyczki Style Exporter (https://docs.qgis.org/latest/en/docs/pyqgis_developer_cookbook/plugins/plugins.html)
 
 [general]
 name=Style Exporter
-qgisMinimumVersion=3.0
-description=Plugin export styles of selected layers to individual file with name same as layers name.
-version=1.1
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=Batch export of layer styles (QML, SLD) and data (GeoPackage, Shapefile, GeoJSON, KML, DXF, GeoTIFF and more) - one file per layer, named after the layer or its original source file. [PL] Masowy eksport stylów i danych warstw - każda warstwa do osobnego pliku.
+version=2.0.0
 author=Łukasz Świątek
 email=lukasz.swiatek1996@gmail.com
 
-about= 
-	EN: Plugin batch layer styles export of selected layers to individual file with same name as layers name. 
+about=Style Exporter saves the styles and data of many layers in one click - each layer to its own file.
 	
-	PL: Plugin eksportuje masowo style wybranych warstw do odrębnych plików z nazwami takimi jak nazwa warstwy.
+	What can be exported:
+	- styles: QML (QGIS) and SLD (OGC),
+	- vector data: GeoPackage, ESRI Shapefile, GeoJSON, FlatGeobuf, GML, KML, AutoCAD DXF, MapInfo TAB, CSV, MS Excel (XLSX), SpatiaLite,
+	- raster data: GeoTIFF (compressed, tiled).
+	
+	Styles travel with the data: a QML file is written next to every exported file (roads.shp + roads.qml) and inside GeoPackage/SpatiaLite the style is stored as the default one, so QGIS applies it automatically when the file is opened. All vector layers can also go into a single GeoPackage, with every layer keeping its own style.
+	
+	File names come from the layer name or from the original source file name - handy when layers were renamed in the project and the styles have to match the files reused elsewhere. Prefix, suffix and safe, unique names are handled for you.
+	
+	Built for big projects (hundreds of layers): resizable window, text filter, natural and optionally case-insensitive sorting (A1, a2, B1, b2), type / source file / group columns, check all / invert / take the layers selected in the Layers panel.
+	
+	Options: reprojection, selected features only, encoding, subfolder per format, overwrite or skip existing files. Progress bar with cancel, export log and light/dark theme. Works with QGIS 3.34+ and QGIS 4 (Qt6).
+	
+	[PL] Style Exporter zapisuje style i dane wielu warstw jednym kliknięciem - każdą warstwę do osobnego pliku. Style QML i SLD; dane wektorowe: GeoPackage, Shapefile, GeoJSON, FlatGeobuf, GML, KML, DXF, MapInfo TAB, CSV, XLSX, SpatiaLite; rastry: GeoTIFF. Styl zapisywany razem z danymi (QML obok pliku, w GeoPackage jako styl domyślny), więc QGIS wczytuje go automatycznie. Możliwy zapis wszystkich warstw do jednego GeoPackage. Nazwy plików jak nazwa warstwy lub oryginalny plik źródłowy, przedrostek i przyrostek. Wygodne przy setkach warstw: filtr, sortowanie naturalne bez rozróżniania wielkości liter, zaznaczanie z panelu Warstwy. Opcje: przeliczanie układu, tylko zaznaczone obiekty, kodowanie, podfoldery dla formatów, nadpisywanie lub pomijanie istniejących plików.
 
 tracker=https://github.com/Rzezimioszek/QGIS-style-exporter/issues
 repository=https://github.com/Rzezimioszek/QGIS-style-exporter
-# End of mandatory metadata
-
-# Recommended items:
+homepage=https://github.com/Rzezimioszek/QGIS-style-exporter
 
 hasProcessingProvider=no
-# Uncomment the following line and add your changelog:
 changelog=
-	* 1.1 - Layer list now show all leyers not only visible
-	* 1.0 - English version
-	* 0.5 - minor bug fix
-	* 0.2 - bugs fix
-	* 0.1 - first relase
-   
-   
+	2.0.0
+	! Requires QGIS 3.34 or newer, works with QGIS 4 (Qt6) / Wymagany QGIS 3.34+, zgodność z QGIS 4 (Qt6)
+	Added / Dodano:
+		* data export, not only styles: GeoPackage, Shapefile, GeoJSON, FlatGeobuf, GML, KML, DXF, MapInfo TAB, CSV, XLSX, SpatiaLite, GeoTIFF
+		* all layers into one GeoPackage, with styles stored in the layer_styles table
+		* style saved together with data (QML next to the file / inside GeoPackage) - QGIS loads it automatically
+		* file names from the original source file instead of the layer name (styles match reused SHP files) - thanks for the suggestion
+		* case-insensitive ("Ignore case") and natural sorting of layers (A1, a2, B1, b2 ... layer9, layer10) - thanks Garth Fletcher
+		* resizable window, remembers size and options; layer filter, columns: type, source file, group
+		* check/uncheck/invert visible layers, check layers selected in the Layers panel, Space toggles highlighted rows
+		* reprojection, selected features only, encoding, subfolder per format, overwrite or skip existing files
+		* progress bar with cancel, export log, "Open folder"
+		* new look with light/dark theme (QSS)
+	Fixed / Poprawiono:
+		* layers with identical names are exported separately (unique file names)
+		* invalid characters in layer names (/ \ : * ? " < > |) no longer break saving
+		* list refreshes automatically when layers are added, removed or renamed
+	1.1 - Layer list now show all leyers not only visible
+	1.0 - English version
+	0.5 - minor bug fix
+	0.2 - bugs fix
+	0.1 - first relase
 
-# Tags are comma separated with spaces allowed
-tags=python,layer style, style, export, polish
+tags=style,symbology,export,batch,qml,sld,geopackage,shapefile,geojson,kml,dxf,geotiff,layers,save as,polish
 
-homepage=http://github.com/Rzezimioszek
 category=Plugins
 icon=icon.png
-# experimental flag
 experimental=False
-
-# deprecated flag (applies to the whole plugin, not just a single version)
 deprecated=False
-
-# Since QGIS 3.8, a comma separated list of plugins to be installed
-# (or upgraded) can be specified.
-# Check the documentation for more information.
-# plugin_dependencies=
-
-Category of the plugin: Raster, Vector, Database or Web
-# category=Vector
-
-# If the plugin can run on QGIS Server.
 server=False
-
